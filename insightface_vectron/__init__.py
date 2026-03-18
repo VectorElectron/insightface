@@ -50,7 +50,7 @@ def keypoint(img, boxes):
 
 def embedding(img, kps):
     if len(kps) == 0: return np.array([]), np.array([])
-    norm_faces = align_face(img, kps) # 调用独立的对齐函数
+    norm_faces = align(img, kps) # 调用独立的对齐函数
     face_vect = embed_net.run(None, {'input.1': norm_faces})[0]
     return face_vect, norm_faces
 
